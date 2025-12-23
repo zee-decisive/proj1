@@ -1,0 +1,161 @@
+// COMMENTED CODE ON A FINAL STILL BUGGY SIMPLE GAME PROJECT.
+
+// start with weapon gambling system
+// combat system with stuff
+// use std::cout to show information to player
+#include <iostream>
+#include <cmath>
+#include <cstdlib>
+#include <ctime>
+
+
+
+int main() {
+    std::srand(std::time(nullptr));
+    //variables
+    int baseDamage = 0; 
+    int weaponType; // 1=common 2=rare 3=epic 4=legendary
+    int hpBase;
+    int EffectDamage;
+    
+    bool game = true;
+    bool battle = true;
+
+    bool exitRolling = false;
+    bool hasWeapon = false;
+
+    while(game == true){
+
+        //start
+        std::cout << "My C++ Game Project | START.\n" << "==========================\n" << "1. Battle. \n" << "2. Forge. \n" << "3. Exit. \n";
+        int starterChoice;
+        std::cin >> starterChoice;
+
+        //paths
+        if(starterChoice == 1){
+            battle = true;  
+            while(battle == true){
+                std::cout << "An Ogre Approaches... Fight Or Run? (y/n) \n";
+                std::string choice;
+                std::cin >> choice;
+
+                
+                if(choice == "n"){
+                    battle = false;
+                }
+
+                else if(choice == "y"){
+                    // load ogre stats
+                    std::string eName = "Ogre";
+                    int enemyHp = hpBase * 2;
+                    int enemyDamage = baseDamage / 2;
+                    
+                    if(hasWeapon == true){
+                        bool enemyAlive = true;
+                        std::cout << "Enemy HP: " << enemyHp << '\n' << "Enemy ATK: " << enemyDamage << '\n' << "YOU ARE NOW IN BATTLE WITH THE " << eName << '\n';
+                        
+                        while (enemyHp > 0 && hpBase > 0)
+                        {
+                            // calculate who wins
+                            enemyHp -= baseDamage;
+                            std::cout << "You attack! Enemy HP is now at " << enemyHp << " HP" << '\n';
+                            hpBase -= enemyDamage;
+                            std::cout << "The Enemy Attacks! Your HP is now at " << hpBase << " HP" << '\n';
+                        }
+               
+                    }
+                    
+                    else{
+                        std::cout << "You need a weapon! \n";
+                        battle = false;
+                    }
+
+
+                }
+
+            }
+        }
+        
+        else if(starterChoice == 2){
+            // Open Rolling Loop
+            exitRolling = false;
+            while(exitRolling == false){
+                //prompt
+                std::cout << "ROLLING MENU." << '\n' << "WOULD YOU LIKE TO ROLL? (Y/N): ";
+            
+                std::string RollSelect;
+
+                std::cin >> RollSelect;
+                //choice
+                if(RollSelect == "y"){
+                    hasWeapon = true;
+
+                    // Generate a random number between 0 and 100
+                    int caseRoll = std::rand() % 101;
+                   
+                    //int caseRoll = 100;
+                    std::cout << caseRoll;
+
+                    //Sword giving logic
+                    if (caseRoll <= 60)
+                    {
+                        weaponType = 1;
+                        baseDamage = 5;
+                        std::cout << "You rolled a COMMON Rusty Sword.\n" << "STATS:\n" << "DAMAGE: 5\n";
+                    }
+                    else if (caseRoll > 60 && caseRoll <= 90) // USE && FOR "AND"
+                    {
+                        weaponType = 2;
+                        baseDamage = 15;
+                        std::cout << "You rolled a RARE Iron Sword.\n"
+                                << "STATS:\n"
+                                << "DAMAGE: 15\n";
+                    }
+                    else if (caseRoll > 90 && caseRoll <= 99)
+                    {
+                        weaponType = 3;
+                        baseDamage = 50;
+                        EffectDamage = 5; // per turn
+                        std::cout << "You rolled an EPIC Lava Dagger.\n"
+                                << "STATS:\n"
+                                << "DAMAGE: 50\n"
+                                << "BURN DAMAGE: 10 (Over 2 Turns)\n";
+                    }
+                    else // caseRoll == 100
+                    {
+                        weaponType = 4;
+                        baseDamage = 1000;
+                        EffectDamage = 1000; // per turn
+                        std::cout << "You rolled a MYTHIC DRAGON SLAYER.\n"
+                                << "STATS:\n"
+                                << "DAMAGE: 1000\n"
+                                << "BLEED DAMAGE: 2000 (Over 2 Turns)\n";
+                    }
+
+                    
+                    continue;
+                }
+                else if(RollSelect == "n"){
+                    exitRolling = true;
+                }
+
+                else{
+                    std::cout << "Invalid Option please retry. \n";
+                    continue;
+                }
+                
+                
+            }
+        }
+        
+        else if(starterChoice == 3){
+            game = false;
+        }
+
+        else{
+            std::cout << "Invalid Choice (please reload game)";
+            game = false;
+        }
+    }
+    return 0;
+}
